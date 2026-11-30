@@ -27,7 +27,17 @@ vim.keymap.set('n', 'K', ':bn<CR>', { silent = true })
 -- buffer deletions
 which_key.add({
   {"<leader>d", group = "Close buffers"},
-  {"<leader>dd", ":bd<CR>", { desc = "Close current buffer"}}, 
+  {
+    "<leader>dd",
+    function()
+      if #vim.fn.getbufinfo({ buflisted = 1 }) <= 1 then
+        vim.notify("Last buffer; use <leader>da to close all", vim.log.levels.WARN)
+        return
+      end
+      vim.cmd("bdelete")
+    end,
+    desc = "Close current buffer",
+  },
   {"<leader>da", ":%bd<CR>", { desc = "Close [a]ll buffers"}},
   {"<leader>de", ":bd|edit<CR>", { desc = "Close all [e]xcept current buffer"}}
 })

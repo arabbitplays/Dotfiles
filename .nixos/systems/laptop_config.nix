@@ -60,9 +60,7 @@ in
         vscode
 
         go
-        gopls          # language server
         gotools        # goimports etc.
-        delve          # debugger
         golangci-lint
 
         meson

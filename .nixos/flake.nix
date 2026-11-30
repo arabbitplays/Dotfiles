@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixCats.url = "github:BirdeeHub/nixCats-nvim";    
     desktop-manager.url = "github:arabbitplays/Desktop-Manager";
     desktop-manager-cli.url = "github:arabbitplays/Desktop-Manager-CLI";

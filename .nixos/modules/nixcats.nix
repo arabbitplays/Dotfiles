@@ -5,6 +5,11 @@ in {
     inputs.nixCats.nixosModules.default
   ];
   config = {
+    nixpkgs.overlays = [
+      (final: prev: {
+        delve = inputs.nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.delve;
+      })
+    ];
     # this value, nixCats is the defaultPackageName you pass to mkNixosModules
     # it will be the namespace for your options.
     nixCats = {
@@ -34,6 +39,10 @@ in {
             typescript-language-server
             gopls # go lsp
             go # required by gopls
+            delve # go debugger
+            netcoredbg # c# debugger
+            lldb # c/c++ debugger (lldb-dap)
+            (python3.withPackages (ps: [ ps.debugpy ])) # python debugger
             pyright
             ripgrep
             fd
@@ -63,6 +72,11 @@ in {
             lualine-nvim # status line at the bottom
             toggleterm-nvim # terminal
             indent-blankline-nvim # indent line markers
+            nvim-dap # debugger client
+            nvim-dap-go # go adapter
+            nvim-dap-python # python adapter
+            nvim-dap-ui # debugger ui
+            nvim-dap-virtual-text # inline debug values
           ];
           # themer = with pkgs; [
           #   # you can even make subcategories based on categories and settings sets!
