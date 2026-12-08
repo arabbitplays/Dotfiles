@@ -58,6 +58,7 @@ in
         #jetbrains.pycharm
         #unityhub
         vscode
+        jetbrains.goland
 
         go
         gotools        # goimports etc.
