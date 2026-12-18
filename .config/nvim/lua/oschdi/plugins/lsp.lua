@@ -106,6 +106,23 @@ servers.ts_ls = {
     },
 }
 
+servers.texlab = {
+    settings = {
+        texlab = {
+            -- Compilation is handled by VimTeX/latexmk, not by texlab.
+            build = {
+                onSave = false,
+            },
+            chktex = {
+                onOpenAndSave = true,
+                onEdit = false,
+            },
+            diagnosticsDelay = 300,
+        },
+    },
+    filetypes = { "tex", "plaintex", "bib" },
+}
+
 local function on_attach(_, bufnr)
 -- we create a function that lets us more easily define mappings specific
 -- for LSP related items. It sets the mode, buffer and description for us each time.

@@ -17,7 +17,7 @@ in
 
         services.postgresql = {
             enable = true;
-            ensureDatabases = [ "postgres" "gamify-life" "anarchy-chess" "imagemanager" ];
+            ensureDatabases = [ "postgres" "gamify-life" "anarchy-chess" "imagemanager" "dtra" ];
             ensureUsers = [
                 {
                     name = "oschdi";
@@ -25,6 +25,11 @@ in
                 }
                 {
                     name = "imagemanager";
+                    ensureDBOwnership = true;
+                    ensureClauses.login = true;
+                }
+                {
+                    name = "dtra";
                     ensureDBOwnership = true;
                     ensureClauses.login = true;
                 }

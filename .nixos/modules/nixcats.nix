@@ -44,6 +44,7 @@ in {
             lldb # c/c++ debugger (lldb-dap)
             (python3.withPackages (ps: [ ps.debugpy ])) # python debugger
             pyright
+            texlab # latex lsp
             ripgrep
             fd
             lazygit
@@ -71,6 +72,7 @@ in {
             bufferline-nvim # buffer bar at the top
             lualine-nvim # status line at the bottom
             toggleterm-nvim # terminal
+            vimtex # latex editing, compilation and synctex
             indent-blankline-nvim # indent line markers
             nvim-dap # debugger client
             nvim-dap-go # go adapter

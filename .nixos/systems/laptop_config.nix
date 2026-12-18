@@ -16,6 +16,8 @@ in
             "${module_dir}/user-programs.nix"
             "${module_dir}/networking.nix"
             "${module_dir}/nixcats.nix"
+            "${module_dir}/onedrive.nix"
+            "${module_dir}/latex.nix"
 
             "${module_dir}/areas.nix" 
             "${module_dir}/selfhosting.nix"       
@@ -23,7 +25,10 @@ in
 
     programmingModule.enable = true;
     musicModule.enable = true;
+    artModule.enable = true;
     virtualMachineModule.enable = false;
+    onedriveModule.enable = true;
+    latexModule.enable = true;
 
     postgresModule.enable = true;
     dockerModule.enable = false;
@@ -56,7 +61,7 @@ in
 
     environment.systemPackages = with pkgs; [
         #jetbrains.pycharm
-        #unityhub
+        unityhub
         vscode
         jetbrains.goland
 
@@ -70,6 +75,7 @@ in
         cmake
         ninja
         python3
+        anki
 
         fontconfig
         freetype
